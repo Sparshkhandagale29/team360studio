@@ -49,9 +49,7 @@
 
 
 .nav-links {
-  display: flex;
-  gap: 38px;
-  align-items: center;
+  display: none !important;
 }
 
 .nav-link {
@@ -170,29 +168,39 @@
 
 /* Hamburger */
 .hamburger {
-  display: none;
+  display: flex !important;
   flex-direction: column;
+  justify-content: center;
+  align-items: center;
   gap: 7px;
   cursor: pointer;
   z-index: 999999 !important;
-  padding: 4px;
+  padding: 8px;
+  background: transparent;
+  border: none;
+  width: 44px;
+  height: 44px;
 }
 
 .hamburger span {
   display: block;
   width: 26px;
-  height: 1px;
+  height: 1.5px;
   background: var(--color-text);
   transition:
-    transform 0.55s var(--ease-cinematic),
-    opacity   0.4s ease,
-    width     0.4s ease;
+    transform 0.4s var(--ease-cinematic),
+    opacity   0.3s ease,
+    width     0.3s ease;
   transform-origin: center;
 }
 
-.hamburger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.hamburger:hover span {
+  background: #ffffff;
+}
+
+.hamburger.open span:nth-child(1) { transform: translateY(8.5px) rotate(45deg); }
 .hamburger.open span:nth-child(2) { opacity: 0; width: 0; }
-.hamburger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+.hamburger.open span:nth-child(3) { transform: translateY(-8.5px) rotate(-45deg); }
 
 /* Mobile Menu */
 .mobile-menu {

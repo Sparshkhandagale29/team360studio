@@ -130,24 +130,16 @@
 
 
 
-  <!-- Desktop Navigation Menu Bar -->
-  <nav class="nav-links" role="navigation" aria-label="Primary Navigation">
-    <a href="#about-us-section" class="nav-link" data-section="about-us-section">About Us</a>
-    <a href="#portfolio" class="nav-link" data-section="portfolio">Portfolio</a>
-    <a href="#achievements-awards" class="nav-link" data-section="achievements-awards">Achievements</a>
-    <a href="#contact" class="nav-link" data-section="contact">Contact Us</a>
-  </nav>
-
-  <!-- Hamburger (Mobile 3-line Menu) -->
-  <button class="hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+  <!-- 3-Line Hamburger Menu Icon -->
+  <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
     <span></span>
     <span></span>
     <span></span>
   </button>
 </header>
 
-<!-- Mobile Menu Overlay -->
-<div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile Navigation" aria-modal="true">
+<!-- Navigation Drawer / Menu Overlay -->
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Navigation Menu" aria-modal="true">
   <a href="#about-us-section" class="mobile-nav-link">About Us</a>
   <a href="#portfolio" class="mobile-nav-link">Portfolio</a>
   <a href="#achievements-awards" class="mobile-nav-link">Achievements</a>
@@ -831,7 +823,15 @@
 <!-- ==============================
      FOOTER
 ============================== -->
-<footer style="background-color: var(--color-bg); padding-top: 2rem; padding-bottom: 2rem;">
+<footer style="background-color: var(--color-bg); padding: 3rem 0 2.5rem 0; border-top: var(--border-subtle);">
+  <!-- Subtle Internal Specialisation Links -->
+  <div style="text-align: center; padding: 0 var(--container-pad); margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.75rem 1.25rem; font-size: 0.75rem; font-weight: 300; letter-spacing: 0.05em; color: #B3B3B3;">
+    <a href="luxury-villas-bungalows.html" style="color: #B3B3B3; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='#B3B3B3'">Luxury Villas &amp; Bungalows</a>
+    <span style="opacity: 0.3;" aria-hidden="true">•</span>
+    <a href="commercial-interior-design.html" style="color: #B3B3B3; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='#B3B3B3'">Commercial &amp; Corporate Interiors</a>
+    <span style="opacity: 0.3;" aria-hidden="true">•</span>
+    <a href="hospitality-interior-design.html" style="color: #B3B3B3; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='#B3B3B3'">Hospitality Interior Design</a>
+  </div>
   <div style="text-align: center; padding: 0 var(--container-pad); color: #B3B3B3; font-size: 0.75rem; font-weight: 300; letter-spacing: 0.05em;">
     &copy; 2026 Team 360 Design Studio. All Rights Reserved. Registered Trademark.
   </div>
