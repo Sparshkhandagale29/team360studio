@@ -21,7 +21,23 @@
 
   <!-- Google Tag (gtag.js) - Single Clean Instance -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17961706655"></script>
-  <script>
+  <script> <!-- Event snippet for Website Phone Click conversion page
+In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
+<script>
+function gtag_report_conversion(url) {
+  var callback = function () {
+    if (typeof(url) != 'undefined') {
+      window.location = url;
+    }
+  };
+  gtag('event', 'conversion', {
+      'send_to': 'AW-17961706655/q5XyCPqD8MIdEJ_J5_RC',
+      'event_callback': callback
+  });
+  return false;
+}
+</script>
+<a href="tel:+9179870 11432" onclick="return gtag_report_conversion('tel:+91XXXXXXXXXX');">+91 XXXXX XXXXX</a>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
