@@ -21,27 +21,24 @@
 
   <!-- Google Tag (gtag.js) - Single Clean Instance -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17961706655"></script>
-  <script> <!-- Event snippet for Website Phone Click conversion page
-In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
-<script>
-function gtag_report_conversion(url) {
-  var callback = function () {
-    if (typeof(url) != 'undefined') {
-      window.location = url;
-    }
-  };
-  gtag('event', 'conversion', {
-      'send_to': 'AW-17961706655/q5XyCPqD8MIdEJ_J5_RC',
-      'event_callback': callback
-  });
-  return false;
-}
-</script>
-<a href="tel:+9179870 11432" onclick="return gtag_report_conversion('tel:+91XXXXXXXXXX');">+91 XXXXX XXXXX</a>
+  <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'AW-17961706655');
+
+    function gtag_report_conversion(url) {
+      var callback = function () {
+        if (typeof(url) != 'undefined') {
+          window.location = url;
+        }
+      };
+      gtag('event', 'conversion', {
+          'send_to': 'AW-17961706655/q5XyCPqD8MIdEJ_J5_RC',
+          'event_callback': callback
+      });
+      return false;
+    }
   </script>
 
   <!-- Favicons -->
@@ -55,7 +52,7 @@ function gtag_report_conversion(url) {
   <link rel="stylesheet" href="css/animations.css" />
 
   <!-- Lenis Smooth Scroll CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
 
   <!-- JSON-LD Structured Data: Local Business Schema -->
   <script type="application/ld+json">
@@ -141,7 +138,7 @@ function gtag_report_conversion(url) {
   </a>
 
   <a href="index.html" aria-label="Reload Home" onclick="window.location.reload(); return false;" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); height: calc(100% - 4px); display: block; z-index: 10;">
-    <img src="assets/logo-main_thumb.png" alt="Team 360 Studio — Luxury Interior Design & Turnkey Execution Studio in Nagpur" style="height: 100%; width: auto; object-fit: contain;" loading="lazy" decoding="async" />
+    <img src="assets/logo-main_thumb.png" alt="Team 360 Studio — Luxury Interior Design & Turnkey Execution Studio in Nagpur" style="height: 100%; width: auto; object-fit: contain;" loading="eager" fetchpriority="high" decoding="async" />
   </a>
 
 
@@ -173,6 +170,8 @@ function gtag_report_conversion(url) {
     <img
       src="./assets/Cinematrix Production CC-102 - Copy.jpg"
       alt="Luxury turnkey interior design and architecture studio in Nagpur — Team 360 Studio hero showcase"
+      loading="eager"
+      decoding="async"
       fetchpriority="high"
       style="object-fit: cover;"
     />
@@ -219,8 +218,7 @@ function gtag_report_conversion(url) {
 
     <!-- Right Column: Featured Hero Architecture -->
     <div class="blueprint-col image-col fade-up fade-up-delay-1">
-      <img src="assets/A9P03285.jpg" 
-           onerror="this.onerror=null; this.src='team-360-fav-pic/A9P03285.jpg'; this.onerror=function(){this.onerror=null; this.src='A9P03285.jpg';};" 
+      <img src="assets/A9P03285.webp" 
            alt="Premium luxury interior design and bespoke architectural craftsmanship by Team 360 Studio Nagpur" 
            class="studio-profile-img ambient-breath about-us-img-element"
            loading="lazy" decoding="async"
@@ -249,35 +247,35 @@ function gtag_report_conversion(url) {
       <div class="portfolio-category-grid" style="display: block; padding: 20px;">
         <div class="category-cards-grid residential-track">
           <div class="category-card" data-category="Kitchen" role="button" tabindex="0">
-            <div class="category-card-image" style="background-image: url('assets/kitchen/DSC00317 copy_thumb.jpg');"></div>
+            <div class="category-card-image" style="background-image: url('assets/kitchen/DSC00317 copy_thumb.webp');"></div>
             <div class="category-card-bg"></div>
             <div class="category-card-content">
               <div class="category-heading">KITCHEN</div>
             </div>
           </div>
           <div class="category-card" data-category="living-room" role="button" tabindex="0">
-            <div class="category-card-image" style="background-image: url('assets/living-room/DSC00153 copy_thumb.jpg');"></div>
+            <div class="category-card-image" style="background-image: url('assets/living-room/DSC00153 copy_thumb.webp');"></div>
             <div class="category-card-bg"></div>
             <div class="category-card-content">
               <div class="category-heading">LIVING ROOM</div>
             </div>
           </div>
           <div class="category-card" data-category="Bedroom" role="button" tabindex="0">
-            <div class="category-card-image" style="background-image: url('assets/bedroom/DSC00543 copy_thumb.jpg');"></div>
+            <div class="category-card-image" style="background-image: url('assets/bedroom/DSC00543 copy_thumb.webp');"></div>
             <div class="category-card-bg"></div>
             <div class="category-card-content">
               <div class="category-heading">BEDROOM</div>
             </div>
           </div>
           <div class="category-card" data-category="Bespoke Places" role="button" tabindex="0">
-            <div class="category-card-image" style="background-image: url('assets/bespoke-spaces/A9P03091_thumb.jpg');"></div>
+            <div class="category-card-image" style="background-image: url('assets/bespoke-spaces/A9P03091_thumb.webp');"></div>
             <div class="category-card-bg"></div>
             <div class="category-card-content">
               <div class="category-heading">BESPOKE PLACES</div>
             </div>
           </div>
           <div class="category-card" data-category="dining-area" role="button" tabindex="0">
-            <div class="category-card-image" style="background-image: url('assets/Cinematrix Production CC-72_thumb.jpg');"></div>
+            <div class="category-card-image" style="background-image: url('assets/Cinematrix Production CC-72_thumb.webp');"></div>
             <div class="category-card-bg"></div>
             <div class="category-card-content">
               <div class="category-heading">DINING AREA</div>
@@ -296,106 +294,106 @@ function gtag_report_conversion(url) {
       <button class="nav-arrow com-arrow-right" aria-label="Scroll Right">&#10095;</button>
       <div class="commercial-spread commercial-scroll-track commercial-track">
         <div class="commercial-item">
-          <img src="assets/Commercial/SnapInsta.to_484268839_18167025982331627_2074111810586374054_n.jpg" loading="lazy" decoding="async" alt="Commercial Workspace New 1" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SnapInsta.to_484268839_18167025982331627_2074111810586374054_n.jpg">
+          <img src="assets/Commercial/SnapInsta.to_484268839_18167025982331627_2074111810586374054_n_thumb.webp" loading="lazy" decoding="async" alt="Commercial Workspace New 1" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SnapInsta.to_484268839_18167025982331627_2074111810586374054_n.webp">
         </div>
         <div class="commercial-item">
-          <img src="assets/Commercial/SnapInsta.to_485094587_18166920715331627_1969443195204598668_n.jpg" loading="lazy" decoding="async" alt="Commercial Workspace New 2" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SnapInsta.to_485094587_18166920715331627_1969443195204598668_n.jpg">
+          <img src="assets/Commercial/SnapInsta.to_485094587_18166920715331627_1969443195204598668_n_thumb.webp" loading="lazy" decoding="async" alt="Commercial Workspace New 2" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SnapInsta.to_485094587_18166920715331627_1969443195204598668_n.webp">
         </div>
         <div class="commercial-item">
-          <img src="assets/Commercial/SnapInsta.to_790505385_18223338040331627_6648315068685098207_n.jpg" loading="lazy" decoding="async" alt="Commercial Workspace New 3" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SnapInsta.to_790505385_18223338040331627_6648315068685098207_n.jpg">
+          <img src="assets/Commercial/SnapInsta.to_790505385_18223338040331627_6648315068685098207_n_thumb.webp" loading="lazy" decoding="async" alt="Commercial Workspace New 3" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SnapInsta.to_790505385_18223338040331627_6648315068685098207_n.webp">
         </div>
         <div class="commercial-item">
-          <img src="assets/Commercial/SnapInsta.to_791477429_18223338031331627_8023887835947584961_n.jpg" loading="lazy" decoding="async" alt="Commercial Workspace New 4" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SnapInsta.to_791477429_18223338031331627_8023887835947584961_n.jpg">
+          <img src="assets/Commercial/SnapInsta.to_791477429_18223338031331627_8023887835947584961_n_thumb.webp" loading="lazy" decoding="async" alt="Commercial Workspace New 4" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SnapInsta.to_791477429_18223338031331627_8023887835947584961_n.webp">
         </div>
         <div class="commercial-item">
-          <img src="assets/Commercial/DSC02654 copy.jpg" loading="lazy" decoding="async" alt="Commercial Workspace Wide" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC02654 copy.jpg">
+          <img src="assets/Commercial/DSC02654 copy_thumb.webp" loading="lazy" decoding="async" alt="Commercial Workspace Wide" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC02654 copy.webp">
         </div>
         <div class="commercial-item">
-          <img src="assets/Commercial/DSC02749 copy.jpg" loading="lazy" decoding="async" alt="Commercial Detail" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC02749 copy.jpg">
+          <img src="assets/Commercial/DSC02749 copy_thumb.webp" loading="lazy" decoding="async" alt="Commercial Detail" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC02749 copy.webp">
         </div>
         <div class="commercial-item">
-          <img src="assets/Commercial/DSC02824 copy.jpg" loading="lazy" decoding="async" alt="Commercial Detail" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC02824 copy.jpg">
+          <img src="assets/Commercial/DSC02824 copy_thumb.webp" loading="lazy" decoding="async" alt="Commercial Detail" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC02824 copy.webp">
         </div>
         <div class="commercial-item">
-          <img src="assets/Commercial/DSC02845 copy.jpg" loading="lazy" decoding="async" alt="Commercial Workspace" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC02845 copy.jpg">
+          <img src="assets/Commercial/DSC02845 copy_thumb.webp" loading="lazy" decoding="async" alt="Commercial Workspace" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC02845 copy.webp">
         </div>
         <div class="commercial-item">
-          <img src="assets/Commercial/DSC02881 copy.jpg" loading="lazy" decoding="async" alt="Commercial Workspace" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC02881 copy.jpg">
+          <img src="assets/Commercial/DSC02881 copy_thumb.webp" loading="lazy" decoding="async" alt="Commercial Workspace" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC02881 copy.webp">
         </div>
         <div class="commercial-item">
-          <img src="assets/Commercial/DSC02951 copy.jpg" loading="lazy" decoding="async" alt="Commercial Workspace Wide" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC02951 copy.jpg">
+          <img src="assets/Commercial/DSC02951 copy_thumb.webp" loading="lazy" decoding="async" alt="Commercial Workspace Wide" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC02951 copy.webp">
         </div>
         <div class="commercial-item">
-          <img src="assets/Commercial/DSC02982 copy.jpg" loading="lazy" decoding="async" alt="Commercial Workspace" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC02982 copy.jpg">
+          <img src="assets/Commercial/DSC02982 copy_thumb.webp" loading="lazy" decoding="async" alt="Commercial Workspace" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC02982 copy.webp">
         </div>
         <div class="commercial-item">
-          <img src="assets/Commercial/DSC02998 copy.jpg" loading="lazy" decoding="async" alt="Commercial Workspace" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC02998 copy.jpg">
+          <img src="assets/Commercial/DSC02998 copy_thumb.webp" loading="lazy" decoding="async" alt="Commercial Workspace" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC02998 copy.webp">
         </div>
         <div class="commercial-item">
-          <img src="assets/Commercial/DSC03084 copy.jpg" loading="lazy" decoding="async" alt="Commercial Reception Wide" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC03084 copy.jpg">
+          <img src="assets/Commercial/DSC03084 copy_thumb.webp" loading="lazy" decoding="async" alt="Commercial Reception Wide" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC03084 copy.webp">
         </div>
         <div class="commercial-item image-square-wrapper">
-          <img src="assets/Commercial/DSC07668.JPG" alt="Commercial Workspace Design" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC07668.JPG">
+          <img src="assets/Commercial/DSC07668_thumb.webp" alt="Commercial Workspace Design" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC07668.webp">
         </div>
         <div class="commercial-item image-square-wrapper">
-          <img src="assets/Commercial/DSC07677.JPG" alt="Modern Commercial Office Interior" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC07677.JPG">
+          <img src="assets/Commercial/DSC07677_thumb.webp" alt="Modern Commercial Office Interior" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC07677.webp">
         </div>
         <div class="commercial-item image-square-wrapper">
-          <img src="assets/Commercial/DSC07763.JPG" alt="Premium Corporate Space Layout" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC07763.JPG">
+          <img src="assets/Commercial/DSC07763_thumb.webp" alt="Premium Corporate Space Layout" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC07763.webp">
         </div>
         <div class="commercial-item image-square-wrapper">
-          <img src="assets/Commercial/DSC07794.JPG" alt="Contemporary Office Styling Curation" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC07794.JPG">
+          <img src="assets/Commercial/DSC07794_thumb.webp" alt="Contemporary Office Styling Curation" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC07794.webp">
         </div>
         <div class="commercial-item">
-          <img src="assets/Commercial/DSC02627 copy.jpg" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC02627 copy.jpg">
+          <img src="assets/Commercial/DSC02627 copy_thumb.webp" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC02627 copy.webp">
         </div>
         <div class="commercial-item">
-          <img src="assets/Commercial/DSC02902 copy.jpg" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC02902 copy.jpg">
+          <img src="assets/Commercial/DSC02902 copy_thumb.webp" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC02902 copy.webp">
         </div>
         <div class="commercial-item">
-          <img src="assets/Commercial/DSC02967 copy.jpg" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC02967 copy.jpg">
+          <img src="assets/Commercial/DSC02967 copy_thumb.webp" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/DSC02967 copy.webp">
         </div>
         <div class="commercial-item">
-          <img src="assets/Commercial/SRP_8724.jpg" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SRP_8724.jpg">
+          <img src="assets/Commercial/SRP_8724_thumb.webp" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SRP_8724.webp">
         </div>
         <div class="commercial-item">
-          <img src="assets/Commercial/SRP_8758.jpg" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SRP_8758.jpg">
+          <img src="assets/Commercial/SRP_8758_thumb.webp" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SRP_8758.webp">
         </div>
         <div class="commercial-item">
-          <img src="assets/Commercial/SRP_8761.jpg" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SRP_8761.jpg">
+          <img src="assets/Commercial/SRP_8761_thumb.webp" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SRP_8761.webp">
         </div>
         <div class="commercial-item">
-          <img src="assets/Commercial/SRP_8769.jpg" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SRP_8769.jpg">
+          <img src="assets/Commercial/SRP_8769_thumb.webp" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SRP_8769.webp">
         </div>
         <div class="commercial-item">
-          <img src="assets/Commercial/SRP_8777.jpg" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SRP_8777.jpg">
+          <img src="assets/Commercial/SRP_8777_thumb.webp" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SRP_8777.webp">
         </div>
         <div class="commercial-item">
-          <img src="assets/Commercial/SRP_8811.jpg" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SRP_8811.jpg">
+          <img src="assets/Commercial/SRP_8811_thumb.webp" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SRP_8811.webp">
         </div>
         <div class="commercial-item">
-          <img src="assets/Commercial/SRP_8824.jpg" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SRP_8824.jpg">
+          <img src="assets/Commercial/SRP_8824_thumb.webp" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SRP_8824.webp">
         </div>
         <div class="commercial-item">
-          <img src="assets/Commercial/SRP_8834.jpg" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SRP_8834.jpg">
+          <img src="assets/Commercial/SRP_8834_thumb.webp" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SRP_8834.webp">
         </div>
         <div class="commercial-item">
-          <img src="assets/Commercial/SRP_8837.jpg" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SRP_8837.jpg">
+          <img src="assets/Commercial/SRP_8837_thumb.webp" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SRP_8837.webp">
         </div>
         <div class="commercial-item">
-          <img src="assets/Commercial/SRP_8842.jpg" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SRP_8842.jpg">
+          <img src="assets/Commercial/SRP_8842_thumb.webp" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SRP_8842.webp">
         </div>
         <div class="commercial-item">
-          <img src="assets/Commercial/SRP_8852.jpg" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SRP_8852.jpg">
+          <img src="assets/Commercial/SRP_8852_thumb.webp" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SRP_8852.webp">
         </div>
         <div class="commercial-item">
-          <img src="assets/Commercial/SRP_8857.jpg" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SRP_8857.jpg">
+          <img src="assets/Commercial/SRP_8857_thumb.webp" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SRP_8857.webp">
         </div>
         <div class="commercial-item">
-          <img src="assets/Commercial/SRP_8871.jpg" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SRP_8871.jpg">
+          <img src="assets/Commercial/SRP_8871_thumb.webp" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SRP_8871.webp">
         </div>
         <div class="commercial-item">
-          <img src="assets/Commercial/SRP_8888.jpg" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SRP_8888.jpg">
+          <img src="assets/Commercial/SRP_8888_thumb.webp" alt="Commercial Workspace" loading="lazy" decoding="async" class="portfolio-img-uncropped" data-fullsrc="assets/Commercial/SRP_8888.webp">
         </div>
       </div>
     </div>
@@ -409,70 +407,70 @@ function gtag_report_conversion(url) {
           <button class="nav-arrow com-arrow-right hosp-next" aria-label="Scroll Right">&#10095;</button>
           <div class="commercial-spread commercial-scroll-track commercial-track hospitality-track">
               <div class="commercial-item">
-                  <img src="assets/Hospitality/WhatsApp Image 2026-03-06 at 6.55.07 PM.jpeg" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-03-06 at 6.55.07 PM.jpeg">
+                  <img src="assets/Hospitality/WhatsApp Image 2026-03-06 at 6.55.07 PM_thumb.webp" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-03-06 at 6.55.07 PM.webp">
               </div>
               <div class="commercial-item">
-                  <img src="assets/Hospitality/WhatsApp Image 2026-03-06 at 6.57.06 PM (5).jpeg" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-03-06 at 6.57.06 PM (5).jpeg">
+                  <img src="assets/Hospitality/WhatsApp Image 2026-03-06 at 6.57.06 PM (5)_thumb.webp" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-03-06 at 6.57.06 PM (5).webp">
               </div>
               <div class="commercial-item">
-                  <img src="assets/Hospitality/WhatsApp Image 2026-03-06 at 8.04.13 PM (10).jpeg" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-03-06 at 8.04.13 PM (10).jpeg">
+                  <img src="assets/Hospitality/WhatsApp Image 2026-03-06 at 8.04.13 PM (10)_thumb.webp" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-03-06 at 8.04.13 PM (10).webp">
               </div>
               <div class="commercial-item">
-                  <img src="assets/Hospitality/WhatsApp Image 2026-03-06 at 8.04.13 PM (8).jpeg" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-03-06 at 8.04.13 PM (8).jpeg">
+                  <img src="assets/Hospitality/WhatsApp Image 2026-03-06 at 8.04.13 PM (8)_thumb.webp" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-03-06 at 8.04.13 PM (8).webp">
               </div>
               <div class="commercial-item">
-                  <img src="assets/Hospitality/WhatsApp Image 2026-03-07 at 11.52.52 AM (1).jpeg" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-03-07 at 11.52.52 AM (1).jpeg">
+                  <img src="assets/Hospitality/WhatsApp Image 2026-03-07 at 11.52.52 AM (1)_thumb.webp" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-03-07 at 11.52.52 AM (1).webp">
               </div>
               <div class="commercial-item">
-                  <img src="assets/Hospitality/WhatsApp Image 2026-03-09 at 2.03.46 PM.jpeg" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-03-09 at 2.03.46 PM.jpeg">
+                  <img src="assets/Hospitality/WhatsApp Image 2026-03-09 at 2.03.46 PM_thumb.webp" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-03-09 at 2.03.46 PM.webp">
               </div>
               <div class="commercial-item">
-                  <img src="assets/Hospitality/WhatsApp Image 2026-03-09 at 2.03.52 PM.jpeg" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-03-09 at 2.03.52 PM.jpeg">
+                  <img src="assets/Hospitality/WhatsApp Image 2026-03-09 at 2.03.52 PM_thumb.webp" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-03-09 at 2.03.52 PM.webp">
               </div>
               <div class="commercial-item">
-                  <img src="assets/Hospitality/WhatsApp Image 2026-03-09 at 2.03.53 PM.jpeg" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-03-09 at 2.03.53 PM.jpeg">
+                  <img src="assets/Hospitality/WhatsApp Image 2026-03-09 at 2.03.53 PM_thumb.webp" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-03-09 at 2.03.53 PM.webp">
               </div>
               <div class="commercial-item">
-                  <img src="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.19.39 PM.jpeg" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.19.39 PM.jpeg">
+                  <img src="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.19.39 PM_thumb.webp" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.19.39 PM.webp">
               </div>
               <div class="commercial-item">
-                  <img src="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.20.20 PM (2).jpeg" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.20.20 PM (2).jpeg">
+                  <img src="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.20.20 PM (2)_thumb.webp" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.20.20 PM (2).webp">
               </div>
               <div class="commercial-item">
-                  <img src="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.20.49 PM (1).jpeg" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.20.49 PM (1).jpeg">
+                  <img src="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.20.49 PM (1)_thumb.webp" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.20.49 PM (1).webp">
               </div>
               <div class="commercial-item">
-                  <img src="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.21.37 PM (2).jpeg" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.21.37 PM (2).jpeg">
+                  <img src="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.21.37 PM (2)_thumb.webp" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.21.37 PM (2).webp">
               </div>
               <div class="commercial-item">
-                  <img src="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.22.20 PM.jpeg" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.22.20 PM.jpeg">
+                  <img src="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.22.20 PM_thumb.webp" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.22.20 PM.webp">
               </div>
               <div class="commercial-item">
-                  <img src="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.29.26 PM (1).jpeg" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.29.26 PM (1).jpeg">
+                  <img src="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.29.26 PM (1)_thumb.webp" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.29.26 PM (1).webp">
               </div>
               <div class="commercial-item">
-                  <img src="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.31.59 PM.jpeg" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.31.59 PM.jpeg">
+                  <img src="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.31.59 PM_thumb.webp" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.31.59 PM.webp">
               </div>
               <div class="commercial-item">
-                  <img src="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.32.29 PM.jpeg" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.32.29 PM.jpeg">
+                  <img src="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.32.29 PM_thumb.webp" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.32.29 PM.webp">
               </div>
               <div class="commercial-item">
-                  <img src="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.37.35 PM.jpeg" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.37.35 PM.jpeg">
+                  <img src="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.37.35 PM_thumb.webp" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.37.35 PM.webp">
               </div>
               <div class="commercial-item">
-                  <img src="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.38.41 PM.jpeg" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.38.41 PM.jpeg">
+                  <img src="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.38.41 PM_thumb.webp" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.38.41 PM.webp">
               </div>
               <div class="commercial-item">
-                  <img src="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.39.52 PM (1).jpeg" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.39.52 PM (1).jpeg">
+                  <img src="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.39.52 PM (1)_thumb.webp" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.39.52 PM (1).webp">
               </div>
               <div class="commercial-item">
-                  <img src="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.39.52 PM.jpeg" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.39.52 PM.jpeg">
+                  <img src="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.39.52 PM_thumb.webp" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.39.52 PM.webp">
               </div>
               <div class="commercial-item">
-                  <img src="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.40.19 PM.jpeg" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.40.19 PM.jpeg">
+                  <img src="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.40.19 PM_thumb.webp" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.40.19 PM.webp">
               </div>
               <div class="commercial-item">
-                  <img src="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.40.21 PM.jpeg" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.40.21 PM.jpeg">
+                  <img src="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.40.21 PM_thumb.webp" loading="lazy" decoding="async" alt="Hospitality" class="portfolio-img-uncropped" data-fullsrc="assets/Hospitality/WhatsApp Image 2026-07-15 at 5.40.21 PM.webp">
               </div>
           </div>
       </div>
@@ -532,7 +530,7 @@ function gtag_report_conversion(url) {
     <!-- Left: Sticky Image -->
     <div class="about-left fade-up" aria-hidden="true">
       <img
-        src="images/founder-portrait.jpg"
+        src="images/founder-portrait.webp"
         alt="Founding Directors of Team 360 Studio — Luxury Interior Design & Architecture firm in Nagpur"
         style="width: 100%; height: 100%; object-fit: cover; display: block;"
         loading="lazy" decoding="async"
@@ -858,7 +856,7 @@ function gtag_report_conversion(url) {
 <!-- ==============================
      APP JAVASCRIPT
 ============================== -->
-<script src="js/app.js?v=7" defer></script>
+<script src="js/app.js?v=8" defer></script>
 
   <!-- Category Modal Mirror Overlay -->
   <div id="category-modal-overlay" class="modal-overlay" style="display: none;">

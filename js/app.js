@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const current = window.scrollY;
 
         // Hide/show nav
-        if (current > 100) {
+        if (nav && current > 100) {
           if (current > lastScrollY + 4) {
             nav.classList.add('nav-hidden');
             nav.classList.remove('nav-visible');
@@ -125,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
             nav.classList.remove('nav-hidden');
             nav.classList.add('nav-visible');
           }
-        } else {
+        } else if (nav) {
           nav.classList.remove('nav-hidden');
         }
 
@@ -175,9 +175,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typeof lenis !== 'undefined' && lenis) lenis.start();
   }
 
-  hamburger.addEventListener('click', () => {
-    mobileMenu.classList.contains('open') ? closeMobileMenu() : openMobileMenu();
-  });
+  if (hamburger && mobileMenu) {
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.contains('open') ? closeMobileMenu() : openMobileMenu();
+    });
+  }
 
   document.querySelectorAll('.mobile-nav-link').forEach(link => {
     link.addEventListener('click', closeMobileMenu);
@@ -233,7 +235,7 @@ document.addEventListener('DOMContentLoaded', () => {
         fadeObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  }, { threshold: 0.05, rootMargin: '0px 0px 40px 0px' });
 
   fadeEls.forEach(el => fadeObserver.observe(el));
 
@@ -326,116 +328,116 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const categoryAssets = {
     'KITCHEN': [
-      'assets/kitchen/A9P03168.jpg',
-      'assets/kitchen/A9P03174.jpg',
-      'assets/kitchen/A9P04421.jpg',
-      'assets/kitchen/Cinematrix Production CC-173.jpg',
-      'assets/kitchen/DSC00317 copy.jpg',
-      'assets/kitchen/DSC00329 copy.jpg',
-      'assets/kitchen/DSC00784 copy.jpg',
-      'assets/kitchen/DSC02433 copy.jpg',
-      'assets/kitchen/LAX_2759.JPG',
-      'assets/kitchen/SDS09323.jpg',
-      'assets/kitchen/_I4A6165.jpg',
-      'assets/kitchen/_I4A6176.jpg'
+      'assets/kitchen/A9P03168.webp',
+      'assets/kitchen/A9P03174.webp',
+      'assets/kitchen/A9P04421.webp',
+      'assets/kitchen/Cinematrix Production CC-173.webp',
+      'assets/kitchen/DSC00317 copy.webp',
+      'assets/kitchen/DSC00329 copy.webp',
+      'assets/kitchen/DSC00784 copy.webp',
+      'assets/kitchen/DSC02433 copy.webp',
+      'assets/kitchen/LAX_2759.webp',
+      'assets/kitchen/SDS09323.webp',
+      'assets/kitchen/_I4A6165.webp',
+      'assets/kitchen/_I4A6176.webp'
     ],
     'BEDROOM': [
-      'assets/bedroom/A9D_5145.jpg',
-      'assets/bedroom/A9P03245.jpg',
-      'assets/bedroom/A9P03321.jpg',
-      'assets/bedroom/A9P03451.jpg',
-      'assets/bedroom/A9P04360.jpg',
-      'assets/bedroom/Cinematrix Production CC-102 - Copy.jpg',
-      'assets/bedroom/Cinematrix Production CC-26.jpg',
-      'assets/bedroom/Cinematrix Production CC-89.jpg',
-      'assets/bedroom/DSC00079 copy.jpg',
-      'assets/bedroom/DSC00543 copy.jpg',
-      'assets/bedroom/DSC01767 copy.jpg.jpeg',
-      'assets/bedroom/DSC01880 copy.jpg.jpeg',
-      'assets/bedroom/DSC02058 copy.jpg.jpeg',
-      'assets/bedroom/DSC02549 copy.jpg',
-      'assets/bedroom/DSC_4058-HDR.jpg',
-      'assets/bedroom/DSC_4070-HDR.jpg',
-      'assets/bedroom/SDS09380.jpg',
-      'assets/bedroom/SDS09448.jpg',
-      'assets/bedroom/LAX_2701.JPG',
-      'assets/bedroom/LAX_2717.JPG',
-      'assets/bedroom/LAX_2724.JPG',
-      'assets/bedroom/LAX_2730.JPG',
-      'assets/bedroom/_I4A6010.jpg',
-      'assets/bedroom/_I4A6035.jpg'
+      'assets/bedroom/A9D_5145.webp',
+      'assets/bedroom/A9P03245.webp',
+      'assets/bedroom/A9P03321.webp',
+      'assets/bedroom/A9P03451.webp',
+      'assets/bedroom/A9P04360.webp',
+      'assets/bedroom/Cinematrix Production CC-102 - Copy.webp',
+      'assets/bedroom/Cinematrix Production CC-26.webp',
+      'assets/bedroom/Cinematrix Production CC-89.webp',
+      'assets/bedroom/DSC00079 copy.webp',
+      'assets/bedroom/DSC00543 copy.webp',
+      'assets/bedroom/DSC01767 copy.jpg.webp',
+      'assets/bedroom/DSC01880 copy.jpg.webp',
+      'assets/bedroom/DSC02058 copy.jpg.webp',
+      'assets/bedroom/DSC02549 copy.webp',
+      'assets/bedroom/DSC_4058-HDR.webp',
+      'assets/bedroom/DSC_4070-HDR.webp',
+      'assets/bedroom/SDS09380.webp',
+      'assets/bedroom/SDS09448.webp',
+      'assets/bedroom/LAX_2701.webp',
+      'assets/bedroom/LAX_2717.webp',
+      'assets/bedroom/LAX_2724.webp',
+      'assets/bedroom/LAX_2730.webp',
+      'assets/bedroom/_I4A6010.webp',
+      'assets/bedroom/_I4A6035.webp'
     ],
     'living-room': [
-      'assets/living-room/480862264_1164825535649453_7559549229460825838_n.jpg',
-      'assets/living-room/488544768_1201320528666620_8161547787248359579_n (1).jpg',
-      'assets/living-room/488608802_1201320531999953_1648333591619794739_n.jpg',
-      'assets/living-room/488871775_1201320455333294_1345724270905868941_n (1).jpg',
-      'assets/living-room/A9P03089.jpg',
-      'assets/living-room/A9P03464.jpg',
-      'assets/living-room/A9P04328.jpg',
-      'assets/living-room/A9P04445.jpg',
-      'assets/living-room/A9P04446.jpg',
-      'assets/living-room/A9P04447.jpg',
-      'assets/living-room/Cinematrix Production CC-56.jpg',
-      'assets/living-room/Cinematrix Production CC-68.jpg',
-      'assets/living-room/Cinematrix Production CC-81.jpg',
-      'assets/living-room/DSC00153 copy.jpg',
-      'assets/living-room/DSC00193 copy.jpg',
-      'assets/living-room/DSC00898 copy.jpg',
-      'assets/living-room/DSC01972 copy.jpg',
-      'assets/living-room/DSC01985 copy.jpg',
-      'assets/living-room/DSC_3998-HDR.jpg',
-      'assets/living-room/LAX_2600.JPG',
-      'assets/living-room/_I4A5718.jpg',
-      'assets/living-room/_I4A5733.jpg',
-      'assets/living-room/_I4A6113.jpg'
+      'assets/living-room/480862264_1164825535649453_7559549229460825838_n.webp',
+      'assets/living-room/488544768_1201320528666620_8161547787248359579_n (1).webp',
+      'assets/living-room/488608802_1201320531999953_1648333591619794739_n.webp',
+      'assets/living-room/488871775_1201320455333294_1345724270905868941_n (1).webp',
+      'assets/living-room/A9P03089.webp',
+      'assets/living-room/A9P03464.webp',
+      'assets/living-room/A9P04328.webp',
+      'assets/living-room/A9P04445.webp',
+      'assets/living-room/A9P04446.webp',
+      'assets/living-room/A9P04447.webp',
+      'assets/living-room/Cinematrix Production CC-56.webp',
+      'assets/living-room/Cinematrix Production CC-68.webp',
+      'assets/living-room/Cinematrix Production CC-81.webp',
+      'assets/living-room/DSC00153 copy.webp',
+      'assets/living-room/DSC00193 copy.webp',
+      'assets/living-room/DSC00898 copy.webp',
+      'assets/living-room/DSC01972 copy.webp',
+      'assets/living-room/DSC01985 copy.webp',
+      'assets/living-room/DSC_3998-HDR.webp',
+      'assets/living-room/LAX_2600.webp',
+      'assets/living-room/_I4A5718.webp',
+      'assets/living-room/_I4A5733.webp',
+      'assets/living-room/_I4A6113.webp'
     ],
     'BESPOKE PLACES': [
-      'assets/bespoke-spaces/481663960_1175101191288554_1435476508949320963_n.jpg',
-      'assets/bespoke-spaces/488040560_1201320355333304_7378132856439543647_n.jpg',
-      'assets/bespoke-spaces/488647028_1201964731935533_3269025117096844731_n.jpg',
-      'assets/bespoke-spaces/A9D_5180.jpg',
-      'assets/bespoke-spaces/A9P03091.jpg',
-      'assets/bespoke-spaces/A9P03354.jpg',
-      'assets/bespoke-spaces/A9P03360.jpg',
-      'assets/bespoke-spaces/A9P03418.jpg',
-      'assets/bespoke-spaces/A9P04311.jpg',
-      'assets/bespoke-spaces/A9P04408.jpg',
-      'assets/bespoke-spaces/A9P04451.jpg',
-      'assets/bespoke-spaces/Cinematrix Production CC-117.jpg',
-      'assets/bespoke-spaces/Cinematrix Production CC-68.jpg',
-      'assets/bespoke-spaces/Cinematrix Production CC-71.jpg',
-      'assets/bespoke-spaces/Cinematrix Production CC-81.jpg',
-      'assets/bespoke-spaces/DSC00133 copy.jpg',
-      'assets/bespoke-spaces/DSC00367 copy.jpg',
-      'assets/bespoke-spaces/DSC00517 copy.jpg',
-      'assets/bespoke-spaces/DSC00922 copy.jpg',
-      'assets/bespoke-spaces/DSC02156 copy.jpg',
-      'assets/bespoke-spaces/DSC02214 copy.jpg',
-      'assets/bespoke-spaces/DSC02262 copy.jpg',
-      'assets/bespoke-spaces/DSC02345 copy.jpg',
-      'assets/bespoke-spaces/SDS09399.jpg',
-      'assets/bespoke-spaces/LAX_2616.JPG',
-      'assets/bespoke-spaces/LAX_2778.JPG',
-      'assets/bespoke-spaces/LAX_2793.JPG',
-      'assets/bespoke-spaces/LAX_2821.JPG',
-      'assets/bespoke-spaces/LAX_2847.JPG',
-      'assets/bespoke-spaces/_I4A6090.jpg',
-      'assets/bespoke-spaces/_I4A6228.jpg',
-      'assets/bespoke-spaces/_I4A6348.jpg',
-      'assets/bespoke-spaces/_I4A6404.jpg'
+      'assets/bespoke-spaces/481663960_1175101191288554_1435476508949320963_n.webp',
+      'assets/bespoke-spaces/488040560_1201320355333304_7378132856439543647_n.webp',
+      'assets/bespoke-spaces/488647028_1201964731935533_3269025117096844731_n.webp',
+      'assets/bespoke-spaces/A9D_5180.webp',
+      'assets/bespoke-spaces/A9P03091.webp',
+      'assets/bespoke-spaces/A9P03354.webp',
+      'assets/bespoke-spaces/A9P03360.webp',
+      'assets/bespoke-spaces/A9P03418.webp',
+      'assets/bespoke-spaces/A9P04311.webp',
+      'assets/bespoke-spaces/A9P04408.webp',
+      'assets/bespoke-spaces/A9P04451.webp',
+      'assets/bespoke-spaces/Cinematrix Production CC-117.webp',
+      'assets/bespoke-spaces/Cinematrix Production CC-68.webp',
+      'assets/bespoke-spaces/Cinematrix Production CC-71.webp',
+      'assets/bespoke-spaces/Cinematrix Production CC-81.webp',
+      'assets/bespoke-spaces/DSC00133 copy.webp',
+      'assets/bespoke-spaces/DSC00367 copy.webp',
+      'assets/bespoke-spaces/DSC00517 copy.webp',
+      'assets/bespoke-spaces/DSC00922 copy.webp',
+      'assets/bespoke-spaces/DSC02156 copy.webp',
+      'assets/bespoke-spaces/DSC02214 copy.webp',
+      'assets/bespoke-spaces/DSC02262 copy.webp',
+      'assets/bespoke-spaces/DSC02345 copy.webp',
+      'assets/bespoke-spaces/SDS09399.webp',
+      'assets/bespoke-spaces/LAX_2616.webp',
+      'assets/bespoke-spaces/LAX_2778.webp',
+      'assets/bespoke-spaces/LAX_2793.webp',
+      'assets/bespoke-spaces/LAX_2821.webp',
+      'assets/bespoke-spaces/LAX_2847.webp',
+      'assets/bespoke-spaces/_I4A6090.webp',
+      'assets/bespoke-spaces/_I4A6228.webp',
+      'assets/bespoke-spaces/_I4A6348.webp',
+      'assets/bespoke-spaces/_I4A6404.webp'
     ],
     'dining-area': [
-      'assets/dining-area/A9P03058.jpg',
-      'assets/dining-area/A9P03068.jpg',
-      'assets/dining-area/A9P04383.jpg',
-      'assets/dining-area/A9P04398.jpg',
-      'assets/dining-area/DSC00334 copy.jpg',
-      'assets/dining-area/DSC02020 copy.jpg',
-      'assets/dining-area/DSC02165 copy.jpg',
-      'assets/dining-area/DSC_4029.jpg',
-      'assets/dining-area/_I4A6188.jpg',
-      'assets/dining-area/_I4A6251.jpg'
+      'assets/dining-area/A9P03058.webp',
+      'assets/dining-area/A9P03068.webp',
+      'assets/dining-area/A9P04383.webp',
+      'assets/dining-area/A9P04398.webp',
+      'assets/dining-area/DSC00334 copy.webp',
+      'assets/dining-area/DSC02020 copy.webp',
+      'assets/dining-area/DSC02165 copy.webp',
+      'assets/dining-area/DSC_4029.webp',
+      'assets/dining-area/_I4A6188.webp',
+      'assets/dining-area/_I4A6251.webp'
     ]
   };
 
@@ -446,25 +448,6 @@ document.addEventListener('DOMContentLoaded', () => {
     'BESPOKE PLACES': 'Bespoke Custom Furniture & Interior in Nagpur - Team 360 Studio',
     'dining-area': 'Contemporary Dining Room Interior in Nagpur - Team 360 Studio'
   };
-
-  const noThumbImages = new Set([
-    'assets/kitchen/_I4A6165.jpg',
-    'assets/kitchen/_I4A6176.jpg',
-    'assets/bedroom/A9P03321.jpg',
-    'assets/bedroom/A9P03451.jpg',
-    'assets/bedroom/Cinematrix Production CC-26.jpg',
-    'assets/bedroom/_I4A6010.jpg',
-    'assets/bedroom/_I4A6035.jpg',
-    'assets/living-room/_I4A5718.jpg',
-    'assets/living-room/_I4A5733.jpg',
-    'assets/living-room/_I4A6113.jpg',
-    'assets/bespoke-spaces/_I4A6090.jpg',
-    'assets/bespoke-spaces/_I4A6228.jpg',
-    'assets/bespoke-spaces/_I4A6348.jpg',
-    'assets/bespoke-spaces/_I4A6404.jpg',
-    'assets/dining-area/_I4A6188.jpg',
-    'assets/dining-area/_I4A6251.jpg'
-  ]);
 
   function openCategoryModal(categoryName) {
     if (!categoryModal) return;
@@ -490,13 +473,14 @@ document.addEventListener('DOMContentLoaded', () => {
           images.forEach(src => {
             const img = document.createElement('img');
             const extIndex = src.lastIndexOf('.');
-            const hasThumb = !noThumbImages.has(src) && extIndex !== -1;
+            const hasThumb = extIndex !== -1;
             const thumbSrc = hasThumb ? src.substring(0, extIndex) + '_thumb' + src.substring(extIndex) : src;
 
             img.src = thumbSrc;
             img.alt = (matchedKey && categorySeoAlt[matchedKey]) ? categorySeoAlt[matchedKey] : categoryName;
             img.className = 'modal-grid-item portfolio-img-uncropped';
             img.loading = 'lazy';
+            img.decoding = 'async';
             img.setAttribute('data-fullsrc', src);
 
             if (hasThumb) {
@@ -575,16 +559,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const lightboxCloseBtn = document.querySelector('.lightbox-close');
 
   if (lightbox && lightboxImg && lightboxCloseBtn) {
-    // Preload high-res image exactly when the user hovers over the thumbnail
+    // Preload high-res image once when the user hovers over a thumbnail
+    const preloadedSrcs = new Set();
     document.body.addEventListener('mouseover', (e) => {
       if (e.target && e.target.classList && e.target.classList.contains('portfolio-img-uncropped')) {
         const fullSrc = e.target.getAttribute('data-fullsrc');
-        if (fullSrc) {
+        if (fullSrc && !preloadedSrcs.has(fullSrc)) {
+          preloadedSrcs.add(fullSrc);
           const tempImg = new Image();
-          tempImg.src = fullSrc; // Starts downloading instantly before they even click
+          tempImg.src = fullSrc;
         }
       }
-    });
+    }, { passive: true });
 
     // Open lightbox when an image is clicked
     document.body.addEventListener('click', (e) => {
