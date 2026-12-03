@@ -335,7 +335,9 @@ document.addEventListener('DOMContentLoaded', () => {
       'assets/kitchen/DSC00784 copy.jpg',
       'assets/kitchen/DSC02433 copy.jpg',
       'assets/kitchen/LAX_2759.JPG',
-      'assets/kitchen/SDS09323.jpg'
+      'assets/kitchen/SDS09323.jpg',
+      'assets/kitchen/_I4A6165.jpg',
+      'assets/kitchen/_I4A6176.jpg'
     ],
     'BEDROOM': [
       'assets/bedroom/A9D_5145.jpg',
@@ -359,7 +361,9 @@ document.addEventListener('DOMContentLoaded', () => {
       'assets/bedroom/LAX_2701.JPG',
       'assets/bedroom/LAX_2717.JPG',
       'assets/bedroom/LAX_2724.JPG',
-      'assets/bedroom/LAX_2730.JPG'
+      'assets/bedroom/LAX_2730.JPG',
+      'assets/bedroom/_I4A6010.jpg',
+      'assets/bedroom/_I4A6035.jpg'
     ],
     'living-room': [
       'assets/living-room/480862264_1164825535649453_7559549229460825838_n.jpg',
@@ -381,7 +385,10 @@ document.addEventListener('DOMContentLoaded', () => {
       'assets/living-room/DSC01972 copy.jpg',
       'assets/living-room/DSC01985 copy.jpg',
       'assets/living-room/DSC_3998-HDR.jpg',
-      'assets/living-room/LAX_2600.JPG'
+      'assets/living-room/LAX_2600.JPG',
+      'assets/living-room/_I4A5718.jpg',
+      'assets/living-room/_I4A5733.jpg',
+      'assets/living-room/_I4A6113.jpg'
     ],
     'BESPOKE PLACES': [
       'assets/bespoke-spaces/481663960_1175101191288554_1435476508949320963_n.jpg',
@@ -412,7 +419,11 @@ document.addEventListener('DOMContentLoaded', () => {
       'assets/bespoke-spaces/LAX_2778.JPG',
       'assets/bespoke-spaces/LAX_2793.JPG',
       'assets/bespoke-spaces/LAX_2821.JPG',
-      'assets/bespoke-spaces/LAX_2847.JPG'
+      'assets/bespoke-spaces/LAX_2847.JPG',
+      'assets/bespoke-spaces/_I4A6090.jpg',
+      'assets/bespoke-spaces/_I4A6228.jpg',
+      'assets/bespoke-spaces/_I4A6348.jpg',
+      'assets/bespoke-spaces/_I4A6404.jpg'
     ],
     'dining-area': [
       'assets/dining-area/A9P03058.jpg',
@@ -422,8 +433,18 @@ document.addEventListener('DOMContentLoaded', () => {
       'assets/dining-area/DSC00334 copy.jpg',
       'assets/dining-area/DSC02020 copy.jpg',
       'assets/dining-area/DSC02165 copy.jpg',
-      'assets/dining-area/DSC_4029.jpg'
+      'assets/dining-area/DSC_4029.jpg',
+      'assets/dining-area/_I4A6188.jpg',
+      'assets/dining-area/_I4A6251.jpg'
     ]
+  };
+
+  const categorySeoAlt = {
+    'KITCHEN': 'Modular Kitchen Interior Design in Nagpur - Team 360 Studio',
+    'BEDROOM': 'Modern Bedroom Interior Design in Nagpur - Team 360 Studio',
+    'living-room': 'Luxury Living Room Interior Design in Nagpur - Team 360 Studio',
+    'BESPOKE PLACES': 'Bespoke Custom Furniture & Interior in Nagpur - Team 360 Studio',
+    'dining-area': 'Contemporary Dining Room Interior in Nagpur - Team 360 Studio'
   };
 
   function openCategoryModal(categoryName) {
@@ -453,15 +474,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const thumbSrc = extIndex !== -1 ? src.substring(0, extIndex) + '_thumb' + src.substring(extIndex) : src;
             
             img.src = thumbSrc;
-            img.alt = categoryName;
+            img.alt = (matchedKey && categorySeoAlt[matchedKey]) ? categorySeoAlt[matchedKey] : categoryName;
             img.className = 'modal-grid-item portfolio-img-uncropped';
             img.loading = 'lazy';
             img.setAttribute('data-fullsrc', src);
             
             img.onerror = function() {
-                if (this.src !== src) {
-                    this.src = src;
-                }
+                this.onerror = null;
+                this.src = src;
             };
             
             modalGrid.appendChild(img);
