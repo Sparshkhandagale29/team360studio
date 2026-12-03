@@ -37,14 +37,14 @@ document.addEventListener('DOMContentLoaded', () => {
   /* =============================================
      02. CUSTOM CURSOR
   ============================================= */
-  const cursorDot  = document.querySelector('.cursor-dot');
+  const cursorDot = document.querySelector('.cursor-dot');
   const cursorRing = document.querySelector('.cursor-ring');
 
   const hasPointer = window.matchMedia('(pointer: fine)').matches;
 
   if (cursorDot && cursorRing && hasPointer) {
     // Show cursors
-    cursorDot.style.opacity  = '1';
+    cursorDot.style.opacity = '1';
     cursorRing.style.opacity = '1';
 
     let dotX = 0, dotY = 0;
@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
       dotX = e.clientX;
       dotY = e.clientY;
       cursorDot.style.left = dotX + 'px';
-      cursorDot.style.top  = dotY + 'px';
+      cursorDot.style.top = dotY + 'px';
     }, { passive: true });
 
     // Ring follows with lerp (smooth lag)
@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ringX += (dotX - ringX) * 0.1;
       ringY += (dotY - ringY) * 0.1;
       cursorRing.style.left = ringX + 'px';
-      cursorRing.style.top  = ringY + 'px';
+      cursorRing.style.top = ringY + 'px';
       requestAnimationFrame(animateRing);
     }
     animateRing();
@@ -86,27 +86,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Click pulse
     document.addEventListener('mousedown', () => cursorDot.classList.add('click'));
-    document.addEventListener('mouseup',   () => cursorDot.classList.remove('click'));
+    document.addEventListener('mouseup', () => cursorDot.classList.remove('click'));
 
     // Hide when leaving window
     document.addEventListener('mouseleave', () => {
-      cursorDot.style.opacity  = '0';
+      cursorDot.style.opacity = '0';
       cursorRing.style.opacity = '0';
     });
     document.addEventListener('mouseenter', () => {
-      cursorDot.style.opacity  = '1';
+      cursorDot.style.opacity = '1';
       cursorRing.style.opacity = '1';
     });
   } else if (cursorDot && cursorRing) {
     // Touch device — hide custom cursors
-    cursorDot.style.display  = 'none';
+    cursorDot.style.display = 'none';
     cursorRing.style.display = 'none';
   }
 
   /* =============================================
      03. NAV HIDE / SHOW ON SCROLL
   ============================================= */
-  const nav     = document.getElementById('main-nav');
+  const nav = document.getElementById('main-nav');
   const navLinks = document.querySelectorAll('.nav-link[data-section]');
   let lastScrollY = 0;
   let ticking = false;
@@ -156,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* =============================================
      04. HAMBURGER MOBILE MENU
   ============================================= */
-  const hamburger  = document.getElementById('hamburger');
+  const hamburger = document.getElementById('hamburger');
   const mobileMenu = document.getElementById('mobile-menu');
 
   function openMobileMenu() {
@@ -195,20 +195,20 @@ document.addEventListener('DOMContentLoaded', () => {
     anchor.addEventListener('click', function (e) {
       const targetId = this.getAttribute('href');
       if (!targetId || targetId === '#') return;
-      
+
       const targetElement = document.querySelector(targetId);
       if (targetElement) {
         e.preventDefault();
-        
+
         // If mobile menu is open, close it
         if (mobileMenu && mobileMenu.classList.contains('open')) {
           closeMobileMenu();
         }
-        
+
         // Calculate offset position accounting for fixed navbar height
         const navHeight = nav ? nav.offsetHeight : 70;
         const targetTop = targetElement.getBoundingClientRect().top + window.pageYOffset - navHeight;
-        
+
         window.scrollTo({
           top: Math.max(0, targetTop),
           behavior: 'smooth'
@@ -243,13 +243,13 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.nav-link:not(.nav-link-admin)').forEach(link => {
     link.addEventListener('mousemove', (e) => {
       const rect = link.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width  / 2;
-      const y = e.clientY - rect.top  - rect.height / 2;
-      link.style.transform    = `translate(${x * 0.3}px, ${y * 0.45}px)`;
-      link.style.transition   = 'transform 0.15s ease';
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      link.style.transform = `translate(${x * 0.3}px, ${y * 0.45}px)`;
+      link.style.transition = 'transform 0.15s ease';
     });
     link.addEventListener('mouseleave', () => {
-      link.style.transform  = 'translate(0, 0)';
+      link.style.transform = 'translate(0, 0)';
       link.style.transition = 'transform 0.7s cubic-bezier(0.25, 1, 0.5, 1)';
     });
   });
@@ -300,7 +300,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       const isActive = btn.classList.contains('active');
       const content = btn.nextElementSibling;
-      
+
       // Close all others
       faqToggles.forEach(otherBtn => {
         otherBtn.classList.remove('active');
@@ -447,15 +447,34 @@ document.addEventListener('DOMContentLoaded', () => {
     'dining-area': 'Contemporary Dining Room Interior in Nagpur - Team 360 Studio'
   };
 
+  const noThumbImages = new Set([
+    'assets/kitchen/_I4A6165.jpg',
+    'assets/kitchen/_I4A6176.jpg',
+    'assets/bedroom/A9P03321.jpg',
+    'assets/bedroom/A9P03451.jpg',
+    'assets/bedroom/Cinematrix Production CC-26.jpg',
+    'assets/bedroom/_I4A6010.jpg',
+    'assets/bedroom/_I4A6035.jpg',
+    'assets/living-room/_I4A5718.jpg',
+    'assets/living-room/_I4A5733.jpg',
+    'assets/living-room/_I4A6113.jpg',
+    'assets/bespoke-spaces/_I4A6090.jpg',
+    'assets/bespoke-spaces/_I4A6228.jpg',
+    'assets/bespoke-spaces/_I4A6348.jpg',
+    'assets/bespoke-spaces/_I4A6404.jpg',
+    'assets/dining-area/_I4A6188.jpg',
+    'assets/dining-area/_I4A6251.jpg'
+  ]);
+
   function openCategoryModal(categoryName) {
     if (!categoryModal) return;
     try {
       modalTitle.textContent = categoryName;
-      
+
       // Dynamically populate images
       if (modalGrid) {
         modalGrid.innerHTML = '';
-        
+
         // Find matching key robustly (case-insensitive, space/hyphen agnostic)
         const targetName = categoryName.toUpperCase().replace(/\s+/g, '-');
         let matchedKey = null;
@@ -465,30 +484,33 @@ document.addEventListener('DOMContentLoaded', () => {
             break;
           }
         }
-        
+
         const images = matchedKey ? categoryAssets[matchedKey] : [];
         if (images && images.length > 0) {
           images.forEach(src => {
             const img = document.createElement('img');
             const extIndex = src.lastIndexOf('.');
-            const thumbSrc = extIndex !== -1 ? src.substring(0, extIndex) + '_thumb' + src.substring(extIndex) : src;
-            
+            const hasThumb = !noThumbImages.has(src) && extIndex !== -1;
+            const thumbSrc = hasThumb ? src.substring(0, extIndex) + '_thumb' + src.substring(extIndex) : src;
+
             img.src = thumbSrc;
             img.alt = (matchedKey && categorySeoAlt[matchedKey]) ? categorySeoAlt[matchedKey] : categoryName;
             img.className = 'modal-grid-item portfolio-img-uncropped';
             img.loading = 'lazy';
             img.setAttribute('data-fullsrc', src);
-            
-            img.onerror = function() {
+
+            if (hasThumb) {
+              img.onerror = function () {
                 this.onerror = null;
                 this.src = src;
-            };
-            
+              };
+            }
+
             modalGrid.appendChild(img);
           });
         }
       }
-      
+
       categoryModal.style.cssText = "display: flex !important; visibility: visible !important; opacity: 1 !important; z-index: 9999999 !important;";
       document.body.style.overflow = 'hidden';
     } catch (e) {
@@ -506,20 +528,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const matrixSection = document.querySelector('.portfolio-matrix-section');
   if (matrixSection) {
-    matrixSection.addEventListener('click', function(e) {
+    matrixSection.addEventListener('click', function (e) {
       const card = e.target.closest('.category-card');
       if (!card) return;
-      
+
       const catName = card.querySelector('.category-card-content').textContent.trim().toUpperCase();
       openCategoryModal(catName);
     });
 
-    matrixSection.addEventListener('keydown', function(e) {
+    matrixSection.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') {
         const card = e.target.closest('.category-card');
         if (!card) return;
         e.preventDefault();
-        
+
         const catName = card.querySelector('.category-card-content').textContent.trim().toUpperCase();
         openCategoryModal(catName);
       }
@@ -573,7 +595,7 @@ document.addEventListener('DOMContentLoaded', () => {
           lightboxImg.style.transform = 'scale(0.95)';
           lightboxImg.style.opacity = '0';
           lightbox.style.display = 'flex';
-          
+
           // Force a slight delay to allow display flex to apply before scaling transition
           setTimeout(() => {
             lightboxImg.style.transform = 'scale(1)';
@@ -599,20 +621,20 @@ document.addEventListener('DOMContentLoaded', () => {
         closeLightbox();
       }
     });
-    
+
     // Lightbox Swipe Logic
     let touchStartX = 0;
     let touchEndX = 0;
-    
+
     lightbox.addEventListener('touchstart', e => {
       touchStartX = e.changedTouches[0].screenX;
     }, { passive: true });
-    
+
     lightbox.addEventListener('touchend', e => {
       touchEndX = e.changedTouches[0].screenX;
       handleSwipe();
     }, { passive: true });
-    
+
     function handleSwipe() {
       const distance = touchEndX - touchStartX;
       if (Math.abs(distance) > 50) {
@@ -656,7 +678,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const leftArrow = document.querySelector(leftArrowSelector);
     const rightArrow = document.querySelector(rightArrowSelector);
     const track = document.querySelector(trackSelector);
-    
+
     if (!track || !leftArrow || !rightArrow) return;
 
     rightArrow.addEventListener("click", () => {
@@ -676,28 +698,28 @@ document.addEventListener('DOMContentLoaded', () => {
   bindTrackArrows(".hosp-prev", ".hosp-next", "#hospitality .hospitality-track");
 
   // Hospitality Lightbox Binding
-  window.openFullGalleryLightbox = function(src) {
-      const lightbox = document.getElementById('portfolio-lightbox');
-      const lightboxImg = document.getElementById('lightbox-target-img');
-      if (lightbox && lightboxImg) {
-          lightboxImg.src = src;
-          lightboxImg.style.transform = 'scale(0.95)';
-          lightboxImg.style.opacity = '0';
-          lightbox.style.display = 'flex';
-          setTimeout(() => {
-            lightboxImg.style.transform = 'scale(1)';
-            lightboxImg.style.opacity = '1';
-          }, 10);
-      }
+  window.openFullGalleryLightbox = function (src) {
+    const lightbox = document.getElementById('portfolio-lightbox');
+    const lightboxImg = document.getElementById('lightbox-target-img');
+    if (lightbox && lightboxImg) {
+      lightboxImg.src = src;
+      lightboxImg.style.transform = 'scale(0.95)';
+      lightboxImg.style.opacity = '0';
+      lightbox.style.display = 'flex';
+      setTimeout(() => {
+        lightboxImg.style.transform = 'scale(1)';
+        lightboxImg.style.opacity = '1';
+      }, 10);
+    }
   };
 
   document.querySelectorAll('#hospitality .portfolio-img-uncropped').forEach(img => {
-      img.addEventListener('click', () => {
-          if (typeof openFullGalleryLightbox === 'function') {
-              const src = img.getAttribute('data-fullsrc') || img.src;
-              openFullGalleryLightbox(src);
-          }
-      });
+    img.addEventListener('click', () => {
+      if (typeof openFullGalleryLightbox === 'function') {
+        const src = img.getAttribute('data-fullsrc') || img.src;
+        openFullGalleryLightbox(src);
+      }
+    });
   });
 
 }); // END DOMContentLoaded
