@@ -339,7 +339,9 @@ document.addEventListener('DOMContentLoaded', () => {
       'assets/kitchen/LAX_2759.webp',
       'assets/kitchen/SDS09323.webp',
       'assets/kitchen/_I4A6165.webp',
-      'assets/kitchen/_I4A6176.webp'
+      'assets/kitchen/_I4A6176.webp',
+      'assets/kitchen/Copy of DSC02986.webp',
+      'assets/kitchen/Copy of _I4A8916.webp'
     ],
     'BEDROOM': [
       'assets/bedroom/A9D_5145.webp',
@@ -365,7 +367,9 @@ document.addEventListener('DOMContentLoaded', () => {
       'assets/bedroom/LAX_2724.webp',
       'assets/bedroom/LAX_2730.webp',
       'assets/bedroom/_I4A6010.webp',
-      'assets/bedroom/_I4A6035.webp'
+      'assets/bedroom/_I4A6035.webp',
+      'assets/bedroom/Copy of DSC03074.webp',
+      'assets/bedroom/Copy of DSC03125.webp'
     ],
     'living-room': [
       'assets/living-room/480862264_1164825535649453_7559549229460825838_n.webp',
@@ -387,7 +391,9 @@ document.addEventListener('DOMContentLoaded', () => {
       'assets/living-room/LAX_2600.webp',
       'assets/living-room/_I4A5718.webp',
       'assets/living-room/_I4A5733.webp',
-      'assets/living-room/_I4A6113.webp'
+      'assets/living-room/_I4A6113.webp',
+      'assets/living-room/Copy of DSC03038.webp',
+      'assets/living-room/Copy of DSC03041.webp'
     ],
     'BESPOKE PLACES': [
       'assets/bespoke-spaces/481663960_1175101191288554_1435476508949320963_n.webp',
@@ -422,7 +428,11 @@ document.addEventListener('DOMContentLoaded', () => {
       'assets/bespoke-spaces/_I4A6090.webp',
       'assets/bespoke-spaces/_I4A6228.webp',
       'assets/bespoke-spaces/_I4A6348.webp',
-      'assets/bespoke-spaces/_I4A6404.webp'
+      'assets/bespoke-spaces/_I4A6404.webp',
+      'assets/bespoke-spaces/Copy of DSC02956.webp',
+      'assets/bespoke-spaces/Copy of DSC03023.webp',
+      'assets/bespoke-spaces/Copy of DSC03078.webp',
+      'assets/bespoke-spaces/Copy of DSC03094.webp'
     ],
     'dining-area': [
       'assets/dining-area/A9P03058.webp',
@@ -434,7 +444,8 @@ document.addEventListener('DOMContentLoaded', () => {
       'assets/dining-area/DSC02165 copy.webp',
       'assets/dining-area/DSC_4029.webp',
       'assets/dining-area/_I4A6188.webp',
-      'assets/dining-area/_I4A6251.webp'
+      'assets/dining-area/_I4A6251.webp',
+      'assets/dining-area/Copy of DSC02989.webp'
     ]
   };
 
