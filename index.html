@@ -9,6 +9,9 @@
   <meta name="description" content="Looking for the best interior designer in Nagpur? Team 360 Studio crafts luxury villas, bungalows, commercial offices, and hospitality spaces. Call today." />
   <meta name="keywords" content="interior design nagpur, interior designer nagpur, luxury interiors nagpur, commercial interior design, clinic interior design nagpur, architecture studio nagpur" />
 
+  <!-- Canonical -->
+  <link rel="canonical" href="https://www.team360.business/" />
+
   <!-- Open Graph / Social Sharing -->
   <meta property="og:title" content="Team 360 Studio | Luxury Interior Design in Nagpur" />
   <meta property="og:description" content="Bespoke residential and commercial interior design studio in Nagpur." />
@@ -54,68 +57,146 @@
   <!-- Lenis Smooth Scroll CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
 
-  <!-- JSON-LD Structured Data: Local Business Schema -->
+  <!-- JSON-LD Structured Data: Local Business, Services & FAQ Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "HomeAndConstructionBusiness",
-    "name": "Team 360 Studio | Interior Design & Turnkey Execution",
-    "url": "https://www.team360.business/",
-    "telephone": "+917987011432",
-    "email": "gaurav@team360.business",
-    "logo": "https://www.team360.business/assets/logo-main_thumb.png",
-    "image": "https://www.team360.business/assets/Cinematrix Production CC-102 - Copy.jpg",
-    "description": "Team 360 Studio is a premier luxury interior design and turnkey execution studio in Nagpur, offering bespoke residential, commercial, clinic, and architectural design services.",
-    "priceRange": "\u20b9\u20b9\u20b9",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Gopal Nagar Second Bus Stop, Near Dr Dubewar Clinic, Gopal Nagar",
-      "addressLocality": "Nagpur",
-      "addressRegion": "Maharashtra",
-      "postalCode": "440022",
-      "addressCountry": "IN"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 21.1166,
-      "longitude": 79.0522
-    },
-    "openingHoursSpecification": [
+    "@graph": [
       {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
-        "opens": "11:00",
-        "closes": "19:00"
+        "@type": "HomeAndConstructionBusiness",
+        "@id": "https://www.team360.business/#organization",
+        "name": "Team 360 Design Studio",
+        "url": "https://www.team360.business/",
+        "telephone": ["+917987011432", "+919819876508"],
+        "email": "gaurav@team360.business",
+        "logo": "https://www.team360.business/assets/logo-main_thumb.png",
+        "image": "https://www.team360.business/assets/Cinematrix Production CC-102 - Copy.jpg",
+        "description": "Established in 2017, Team 360 Design Studio is an architectural and interior design firm based in Nagpur, Maharashtra and Vesu, Surat, Gujarat, specializing in high-end residential bungalow designs, modern commercial office spaces, hospitality, structural layout planning, and comprehensive turnkey interior solutions.",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Gopal Nagar Second Bus Stop, Near Dr Dubewar Clinic, Gopal Nagar",
+          "addressLocality": "Nagpur",
+          "addressRegion": "Maharashtra",
+          "postalCode": "440022",
+          "addressCountry": "IN"
+        },
+        "department": [
+          {
+            "@type": "HomeAndConstructionBusiness",
+            "name": "Nagpur Studio",
+            "telephone": "+917987011432",
+            "email": "gaurav@team360.business",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Gopal Nagar Second Bus Stop, Near Dr Dubewar Clinic, Gopal Nagar",
+              "addressLocality": "Nagpur",
+              "addressRegion": "Maharashtra",
+              "postalCode": "440022",
+              "addressCountry": "IN"
+            }
+          },
+          {
+            "@type": "HomeAndConstructionBusiness",
+            "name": "Surat Studio",
+            "telephone": "+919819876508",
+            "email": "rishav@team360.business",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Homeland City, 906-907, University Rd, Vesu",
+              "addressLocality": "Surat",
+              "addressRegion": "Gujarat",
+              "postalCode": "395007",
+              "addressCountry": "IN"
+            }
+          }
+        ],
+        "areaServed": [
+          {"@type": "City", "name": "Nagpur"},
+          {"@type": "City", "name": "Surat"}
+        ],
+        "sameAs": [
+          "https://www.instagram.com/team360designs/?hl=en",
+          "https://www.facebook.com/100063660536025/about/"
+        ],
+        "hasMap": "https://www.google.com/maps/place/Team+360-+Interior+design+studio/@21.1166277,79.0496138,773m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3bd4c1d2de6fb90b:0x5e5aa7540382763a!8m2!3d21.1166277!4d79.0521887!16s%2Fg%2F11rt_x6bj2?hl=en-GB&authuser=0&entry=ttu&g_ep=EgoyMDI2MDcwNi4wIKXMDSoASAFQAw%3D%3D",
+        "founder": [
+          {"@type": "Person", "name": "Gaurav V. Dubewar"},
+          {"@type": "Person", "name": "Rishav V. Bansal"}
+        ],
+        "foundingDate": "2017",
+        "serviceType": [
+          "Residential Interior Design",
+          "Commercial Interior Design",
+          "Hospitality Interior Design",
+          "Architectural Design & 3D Elevations",
+          "Turnkey Interior Execution"
+        ]
+      },
+      {
+        "@type": "Service",
+        "serviceType": "Interior Design & Turnkey Execution",
+        "provider": {"@id": "https://www.team360.business/#organization"},
+        "areaServed": [
+          {"@type": "City", "name": "Nagpur"},
+          {"@type": "City", "name": "Surat"}
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "What We Create",
+          "itemListElement": [
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Residential Interior Design"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Commercial Interior Design"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Hospitality Interior Design"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Architecture"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Turnkey Execution"}}
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is your design philosophy and specialization?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We specialize in ultra-luxury residential spaces, premium turnkey corporate offices, and elite retail design concepts. Our philosophy focuses on merging high-end materials like curated stones and bespoke metal accents with functional luxury that scales seamlessly across major cities."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Team 360 handle multi-city project execution?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "With our strategic design studios, we coordinate projects across multiple regional hubs. Our design blueprints, material curation, and vendor networks are highly synchronized, allowing us to maintain precise luxury execution and quality control across different territories."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you offer end-to-end turnkey interior execution services?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, we specialize in comprehensive turnkey executions. We handle everything from the initial spatial concepts and architectural layouts to structural engineering, material sourcing, custom furniture manufacturing, and final physical handover."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you approach material selection and customization?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every element is completely bespoke. We curate premium textures, unique veneers, custom architectural lighting fixtures, and imported marble. By collaborating with elite craftsmen, we develop unique bespoke furniture accents specifically tailored to each client's visual narrative."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the typical timeline for a luxury design project?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Timelines depend entirely on the physical footprint and complexity of the spatial layout. Concept visualization and design detailing typically take 4 to 6 weeks, while absolute structural turnkey execution ranges from 3 to 6 months for premium residential and commercial spaces."
+            }
+          }
+        ]
       }
-    ],
-    "areaServed": [
-      {"@type": "City", "name": "Nagpur"},
-      {"@type": "Place", "name": "Ramdaspeth"},
-      {"@type": "Place", "name": "Civil Lines"},
-      {"@type": "Place", "name": "Dharampeth"},
-      {"@type": "Place", "name": "Byramji Town"},
-      {"@type": "Place", "name": "Besa"},
-      {"@type": "Place", "name": "Pratap Nagar"},
-      {"@type": "Place", "name": "Wardha Road"}
-    ],
-    "sameAs": [
-      "https://www.instagram.com/team360designs/",
-      "https://www.facebook.com/100063660536025/",
-      "https://www.google.com/maps/place/Team+360-+Interior+design+studio/@21.1166277,79.0496138,773m"
-    ],
-    "hasMap": "https://www.google.com/maps/place/Team+360-+Interior+design+studio/@21.1166277,79.0496138,773m",
-    "founder": [
-      {"@type": "Person", "name": "Gaurav V. Dubewar"},
-      {"@type": "Person", "name": "Rishav V. Bansal"}
-    ],
-    "foundingDate": "2017",
-    "serviceType": [
-      "Luxury Residential Interior Design",
-      "Commercial Interior Architecture",
-      "Clinic & Healthcare Interior Design",
-      "Turnkey Project Execution",
-      "Architectural 3D Visualization",
-      "Space Planning"
     ]
   }
   </script>

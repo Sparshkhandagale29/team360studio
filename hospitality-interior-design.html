@@ -57,12 +57,11 @@
   "@graph": [
     {
       "@type": "HomeAndConstructionBusiness",
-      "name": "Team 360 Studio | Hospitality Interior Design",
+      "@id": "https://www.team360.business/#organization",
+      "name": "Team 360 Studio",
       "url": "https://www.team360.business/hospitality-interior-design.html",
-      "telephone": "+917987011432",
-      "email": "gaurav@team360.business",
-      "description": "Bespoke hospitality interior design for luxury boutique hotels, fine-dining restaurants, cafes, and premium lounges across Nagpur & Surat by Team 360 Studio.",
-      "priceRange": "₹₹₹",
+      "telephone": ["+917987011432", "+919819876508"],
+      "description": "Immersive spatial narratives, evocative lighting, and high-durability turnkey execution for fine-dining restaurants, boutique hotels, and luxury cafes across Nagpur and Surat.",
       "areaServed": [
         {
           "@type": "City",
@@ -75,22 +74,39 @@
       ],
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Gopal Nagar Second Bus Stop, Near Dr Dubewar Clinic, Gopal Nagar",
         "addressLocality": "Nagpur",
         "addressRegion": "Maharashtra",
-        "postalCode": "440022",
         "addressCountry": "IN"
       }
+    },
+    {
+      "@type": "Service",
+      "name": "Hospitality Interior Architecture & Execution",
+      "serviceType": "Hospitality, Restaurant & Hotel Interior Design",
+      "provider": {
+        "@id": "https://www.team360.business/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Nagpur"
+        },
+        {
+          "@type": "City",
+          "name": "Surat"
+        }
+      ],
+      "description": "Cinematic dining and guest experiences including atmospheric spatial concept and flow, architectural and mood lighting studies, high-durability commercial surfaces and textiles, and commercial kitchen and HVAC integration."
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the turnaround timeline for a turnkey restaurant or cafe interior in Nagpur or Surat?",
+          "name": "What is the turnaround timeline for a turnkey restaurant or cafe interior?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Concept design and 3D lighting studies typically take 2 to 3 weeks. Physical on-site turnkey execution spans 45 to 75 days, ensuring kitchen MEP, commercial exhaust, and dining seating layouts are fully operational for launch."
+            "text": "Concept design and 3D lighting studies typically take 2 to 3 weeks. Physical on-site turnkey execution spans 45 to 75 days, ensuring kitchen MEP, commercial exhaust, and dining seating layouts are fully operational for launch in Nagpur or Surat."
           }
         },
         {

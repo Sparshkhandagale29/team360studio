@@ -57,12 +57,11 @@
   "@graph": [
     {
       "@type": "HomeAndConstructionBusiness",
-      "name": "Team 360 Studio | Commercial & Corporate Interior Design",
+      "@id": "https://www.team360.business/#organization",
+      "name": "Team 360 Studio",
       "url": "https://www.team360.business/commercial-interior-design.html",
-      "telephone": "+917987011432",
-      "email": "gaurav@team360.business",
-      "description": "Turnkey corporate office interiors, executive boardrooms, and luxury commercial workspace execution across Nagpur & Surat by Team 360 Studio.",
-      "priceRange": "₹₹₹",
+      "telephone": ["+917987011432", "+919819876508"],
+      "description": "Turnkey corporate office fit-outs, high-impact executive boardrooms, and functional workspaces precision-crafted for industry leaders across Nagpur and Surat.",
       "areaServed": [
         {
           "@type": "City",
@@ -75,12 +74,29 @@
       ],
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Gopal Nagar Second Bus Stop, Near Dr Dubewar Clinic, Gopal Nagar",
         "addressLocality": "Nagpur",
         "addressRegion": "Maharashtra",
-        "postalCode": "440022",
         "addressCountry": "IN"
       }
+    },
+    {
+      "@type": "Service",
+      "name": "Commercial & Corporate Office Interior Design",
+      "serviceType": "Commercial & Corporate Office Interior Design",
+      "provider": {
+        "@id": "https://www.team360.business/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Nagpur"
+        },
+        {
+          "@type": "City",
+          "name": "Surat"
+        }
+      ],
+      "description": "Enterprise workspaces engineered for high performance including spatial density and workflow layout, executive boardrooms and acoustic engineering, turnkey HVAC, electrical and network infrastructure, and milestone-driven fast-track execution."
     },
     {
       "@type": "FAQPage",
