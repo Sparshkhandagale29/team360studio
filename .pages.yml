@@ -1,0 +1,208 @@
+media:
+  - name: residential-living-room
+    label: Residential - Living Room
+    input: assets/living-room
+    output: assets/living-room
+  - name: residential-bedroom
+    label: Residential - Bedroom
+    input: assets/bedroom
+    output: assets/bedroom
+  - name: residential-bespoke-space
+    label: Residential - Bespoke Space
+    input: assets/bespoke-spaces
+    output: assets/bespoke-spaces
+  - name: residential-dining-room
+    label: Residential - Dining Room
+    input: assets/dining-area
+    output: assets/dining-area
+  - name: residential-kitchen
+    label: Residential - Kitchen
+    input: assets/kitchen
+    output: assets/kitchen
+  - name: commercial
+    label: Commercial
+    input: assets/Commercial
+    output: assets/Commercial
+  - name: hospitality
+    label: Hospitality
+    input: assets/Hospitality
+    output: assets/Hospitality
+
+content:
+  - name: gallery
+    label: Portfolio Gallery Data
+    type: file
+    path: gallery-data.json
+    format: json
+    fields:
+      - name: residential
+        label: Residential
+        type: object
+        fields:
+          - name: living-room
+            label: Living Room
+            type: object
+            list: true
+            fields:
+              - name: image
+                label: Full Image (.webp)
+                type: image
+                options:
+                  media: residential-living-room
+              - name: thumb
+                label: Thumbnail Image (_thumb.webp)
+                type: image
+                options:
+                  media: residential-living-room
+              - name: caption
+                label: Caption
+                type: string
+              - name: alt
+                label: SEO Alt Text
+                type: string
+              - name: featuredOnVillaPage
+                label: Show on Luxury Villas Main View
+                type: boolean
+                default: true
+          - name: bedroom
+            label: Bedroom
+            type: object
+            list: true
+            fields:
+              - name: image
+                label: Full Image (.webp)
+                type: image
+                options:
+                  media: residential-bedroom
+              - name: thumb
+                label: Thumbnail Image (_thumb.webp)
+                type: image
+                options:
+                  media: residential-bedroom
+              - name: caption
+                label: Caption
+                type: string
+              - name: alt
+                label: SEO Alt Text
+                type: string
+              - name: featuredOnVillaPage
+                label: Show on Luxury Villas Main View
+                type: boolean
+                default: true
+          - name: bespoke-space
+            label: Bespoke Space
+            type: object
+            list: true
+            fields:
+              - name: image
+                label: Full Image (.webp)
+                type: image
+                options:
+                  media: residential-bespoke-space
+              - name: thumb
+                label: Thumbnail Image (_thumb.webp)
+                type: image
+                options:
+                  media: residential-bespoke-space
+              - name: caption
+                label: Caption
+                type: string
+              - name: alt
+                label: SEO Alt Text
+                type: string
+              - name: featuredOnVillaPage
+                label: Show on Luxury Villas Main View
+                type: boolean
+                default: true
+          - name: dining-room
+            label: Dining Room
+            type: object
+            list: true
+            fields:
+              - name: image
+                label: Full Image (.webp)
+                type: image
+                options:
+                  media: residential-dining-room
+              - name: thumb
+                label: Thumbnail Image (_thumb.webp)
+                type: image
+                options:
+                  media: residential-dining-room
+              - name: caption
+                label: Caption
+                type: string
+              - name: alt
+                label: SEO Alt Text
+                type: string
+              - name: featuredOnVillaPage
+                label: Show on Luxury Villas Main View
+                type: boolean
+                default: true
+          - name: kitchen
+            label: Kitchen
+            type: object
+            list: true
+            fields:
+              - name: image
+                label: Full Image (.webp)
+                type: image
+                options:
+                  media: residential-kitchen
+              - name: thumb
+                label: Thumbnail Image (_thumb.webp)
+                type: image
+                options:
+                  media: residential-kitchen
+              - name: caption
+                label: Caption
+                type: string
+              - name: alt
+                label: SEO Alt Text
+                type: string
+              - name: featuredOnVillaPage
+                label: Show on Luxury Villas Main View
+                type: boolean
+                default: true
+      - name: commercial
+        label: Commercial
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Full Image (.webp)
+            type: image
+            options:
+              media: commercial
+          - name: thumb
+            label: Thumbnail Image (_thumb.webp)
+            type: image
+            options:
+              media: commercial
+          - name: caption
+            label: Caption
+            type: string
+          - name: alt
+            label: SEO Alt Text
+            type: string
+      - name: hospitality
+        label: Hospitality
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Full Image (.webp)
+            type: image
+            options:
+              media: hospitality
+          - name: thumb
+            label: Thumbnail Image (_thumb.webp)
+            type: image
+            options:
+              media: hospitality
+          - name: caption
+            label: Caption
+            type: string
+          - name: alt
+            label: SEO Alt Text
+            type: string

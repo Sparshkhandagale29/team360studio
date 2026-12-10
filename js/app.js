@@ -457,6 +457,28 @@ document.addEventListener('DOMContentLoaded', () => {
     'dining-area': 'Contemporary Dining Room Interior in Nagpur - Team 360 Studio'
   };
 
+  fetch('gallery-data.json')
+    .then(function (res) { return res.ok ? res.json() : null; })
+    .then(function (data) {
+      if (!data || !data.residential) return;
+      var map = {
+        'KITCHEN': 'kitchen',
+        'BEDROOM': 'bedroom',
+        'living-room': 'living-room',
+        'BESPOKE PLACES': 'bespoke-space',
+        'dining-area': 'dining-room'
+      };
+      Object.keys(map).forEach(function (appKey) {
+        var jsonKey = map[appKey];
+        if (Array.isArray(data.residential[jsonKey])) {
+          categoryAssets[appKey] = data.residential[jsonKey].map(function (item) {
+            return typeof item === 'string' ? item : item.image;
+          });
+        }
+      });
+    })
+    .catch(function () {});
+
   function openCategoryModal(categoryName) {
     if (!categoryModal) return;
     try {
