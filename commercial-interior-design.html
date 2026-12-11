@@ -41,10 +41,11 @@
       };
       gtag('event', 'conversion', {
           'send_to': 'AW-17961706655/q5XyCPqD8MIdEJ_J5_RC',
+          'transport_type': 'beacon',
           'event_callback': callback
       });
       if (typeof(url) != 'undefined') {
-        setTimeout(callback, 600);
+        setTimeout(callback, 300);
       }
       return false;
     }
@@ -827,7 +828,7 @@
 </div>
 
 <!-- App Scripts -->
-<script src="js/app.js?v=9" defer></script>
+<script src="js/app.js?v=10" defer></script>
 
 <script>
   // Simple Lightbox & FAQ Interactivity for Landing Page

@@ -727,6 +727,21 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typeof gtag_report_conversion === 'function') {
       e.preventDefault();
       gtag_report_conversion(telHref);
+    } else if (typeof gtag === 'function') {
+      e.preventDefault();
+      var navigated = false;
+      var callback = function () {
+        if (!navigated) {
+          navigated = true;
+          window.location = telHref;
+        }
+      };
+      gtag('event', 'conversion', {
+        'send_to': 'AW-17961706655/q5XyCPqD8MIdEJ_J5_RC',
+        'transport_type': 'beacon',
+        'event_callback': callback
+      });
+      setTimeout(callback, 300);
     }
   });
 
