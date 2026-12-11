@@ -716,4 +716,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  /* =============================================
+     11. GOOGLE ADS PHONE CONVERSION TRACKING
+  ============================================= */
+  document.addEventListener('click', (e) => {
+    const telLink = e.target instanceof Element ? e.target.closest('a[href^="tel:"]') : null;
+    if (!telLink || telLink.hasAttribute('onclick')) return;
+    const telHref = telLink.getAttribute('href');
+    if (!telHref) return;
+    if (typeof gtag_report_conversion === 'function') {
+      e.preventDefault();
+      gtag_report_conversion(telHref);
+    }
+  });
+
 }); // END DOMContentLoaded

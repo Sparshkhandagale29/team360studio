@@ -30,6 +30,24 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'AW-17961706655');
+
+    function gtag_report_conversion(url) {
+      var navigated = false;
+      var callback = function () {
+        if (!navigated && typeof(url) != 'undefined') {
+          navigated = true;
+          window.location = url;
+        }
+      };
+      gtag('event', 'conversion', {
+          'send_to': 'AW-17961706655/q5XyCPqD8MIdEJ_J5_RC',
+          'event_callback': callback
+      });
+      if (typeof(url) != 'undefined') {
+        setTimeout(callback, 600);
+      }
+      return false;
+    }
   </script>
 
   <!-- Favicons -->
@@ -791,7 +809,7 @@
     <span class="office-label">NGP</span>
   </a>
   <!-- NGP Button (Mobile) -->
-  <a href="tel:+917987011432" class="office-btn mobile-link" aria-label="Call Nagpur Studio">
+  <a href="tel:+917987011432" onclick="return gtag_report_conversion('tel:+917987011432');" class="office-btn mobile-link" aria-label="Call Nagpur Studio">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
     <span class="office-label">NGP</span>
   </a>
@@ -802,14 +820,14 @@
     <span class="office-label">SRT</span>
   </a>
   <!-- SRT Button (Mobile) -->
-  <a href="tel:+919819876508" class="office-btn mobile-link" aria-label="Call Surat Studio">
+  <a href="tel:+919819876508" onclick="return gtag_report_conversion('tel:+919819876508');" class="office-btn mobile-link" aria-label="Call Surat Studio">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
     <span class="office-label">SRT</span>
   </a>
 </div>
 
 <!-- App Scripts -->
-<script src="js/app.js?v=8" defer></script>
+<script src="js/app.js?v=9" defer></script>
 
 <script>
   // Simple Lightbox & FAQ Interactivity for Landing Page
@@ -872,7 +890,12 @@
         const tel = btn.getAttribute('data-tel') || '+917987011432';
         const msg = encodeURIComponent(btn.getAttribute('data-msg') || 'Hi Team 360 Studio, I would like to inquire about interior design services.');
         if (isMobile) {
-          window.location.href = 'tel:' + tel;
+          const telUrl = 'tel:' + tel;
+          if (typeof gtag_report_conversion === 'function') {
+            gtag_report_conversion(telUrl);
+          } else {
+            window.location.href = telUrl;
+          }
         } else {
           window.open('https://wa.me/' + tel.replace(/[^0-9]/g, '') + '?text=' + msg, '_blank');
         }
